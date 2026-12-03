@@ -1611,7 +1611,7 @@ class AIPR_Admin {
                 $classes += count( $matches[0] );
             }
 
-            $review_patterns = array_merge( $review_patterns, $this->scan_review_worthy_patterns( $contents, $relative ) );
+            array_push( $review_patterns, ...$this->scan_review_worthy_patterns( $contents, $relative ) );
 
             if ( false !== strpos( $relative, 'includes/' ) || basename( $relative ) === basename( $plugin_file ) ) {
                 $suggested_files[] = $relative;
@@ -1669,11 +1669,11 @@ class AIPR_Admin {
             }
 
             if ( isset( $tokens[ $next_index ] ) && '(' === $tokens[ $next_index ] ) {
-                $found[] = $token[1] . '() → ' . $relative;
+                $found[$token[1]] ??= $token[1] . '() → ' . $relative;
             }
         }
 
-        return $found;
+        return array_values( $found );
     }
 
     private function get_plugin_base_dir( $plugin_file ) {
