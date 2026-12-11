@@ -1,0 +1,21 @@
+# Local credentials and generated dependencies (never commit real secrets).
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.dist
+!.env.*.example
+.envrc
+node_modules/
+vendor/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# WordPress/PHP local configuration
+wp-config.php
+wp-config-local.php
+auth.json
+.phpunit.result.cache
